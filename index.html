@@ -1,877 +1,2141 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#98c5f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <title>Água &amp; vida</title>
+  <script>
+    const scrollRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
 
-  <title>Lembrete de Água</title>
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        history.scrollRestoration = scrollRestoration;
+      });
+    }, { once: true });
+  </script>
 
   <style>
-
-    body{
-      font-family: Arial, sans-serif;
-      font-size:18px;
-      line-height:1.6;
-      background :#003081;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:flex-start;
-      min-height:100vh;
-      margin:0;
-      padding:0;
+    :root {
+      --blue-950: #013081;
+      --ice: #eef8fc;
+      --white: #ffffff;
+      --text: #15304a;
+      --muted: #405d74;
+      --success: #16866b;
     }
 
-    .topo-imagem{
-      width:100%;
-      max-width:100%;
-      padding:0;
-      margin-bottom:0;
-      position:relative;
-      display:flex;
-      justify-content:center;
+    * {
+      box-sizing: border-box;
     }
 
-    .container{
-      background:white;
-      width:420px;
-      padding:30px;
-      border-radius:20px;
-      text-align:center;
-      box-shadow:0 0 20px rgba(0,0,0,0.3);
-      margin:20px;
-      max-width: calc(100% - 40px);
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: #013081 #98c5f5;
+      scrollbar-width: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #98c5f5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: #013081;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:#98c5f5;
+      cursor: url("cursor-seta.png") 44 24, auto;
+        }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a,
+    button,
+    summary {
+      cursor: url("cursor-mao.png") 19 1, pointer;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 20px 6%;
+      background: linear-gradient(180deg, rgba(1, 48, 129, 0.58), transparent);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background-color: #ffffff;
+      color: #062854;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 16px 3%;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: flex;
+        margin-left: auto;
+      }
+
+      .nav-links li:not(.nav-quiz-link) {
+        display: none;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+      }
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:#98c5f5;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(152, 197, 245, 0.28), transparent 62%);
+      pointer-events: none;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-cta {
+      position: absolute;
+      z-index: 2;
+      left: 8.73%;
+      top: 68.26%;
+      width: 22.54%;
+      height: 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 clamp(12px, 1.6vw, 22px);
+      border: 1px solid #e2edff;
+      border-radius: 8px;
+      background: linear-gradient(110deg, #0763ec,#3691df);
+      color: var(--white);
+      font-size: clamp(14px, 1.45vw, 22px);
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 0 18px rgba(0, 193, 255, 0.75);
+      isolation: isolate;
+    }
+
+    .hero-cta::before {
+      position: absolute;
+      z-index: -1;
+      inset: -5px;
+      border: 2px solid #013081;
+      border-radius: inherit;
+      content: "";
+      pointer-events: none;
+      animation: hero-cta-pulse 1.8s ease-out infinite;
+    }
+
+    .hero-cta-arrow {
+      font-size: clamp(26px, 2.6vw, 38px);
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-cta:hover .hero-cta-arrow {
+      transform: translateX(4px);
+    }
+
+    @keyframes hero-cta-pulse {
+      0% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.16);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta::before {
+        animation: none;
+        opacity: 0.6;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      border: 1px solid #013081;
+      border-radius: 999px;
+      background: rgba(152, 197, 245, 0.44);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      max-width: 420px;
+      color: #013081;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      text-shadow: 0 10px 30px rgba(152, 197, 245, 0.28);
+    }
+
+    .hero p {
+      max-width: 410px;
+      margin: 0 0 18px;
+      color: #15304a;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    @media (min-width: 821px) and (max-aspect-ratio: 1535 / 857) {
+      .hero-cta {
+        left: calc(50% - 73.92vh);
+        top: 68.26%;
+        width: 40.37vh;
+        height: 8.05vh;
+      }
+    }
+
+    @media (min-width: 821px) and (min-aspect-ratio: 1535 / 857) {
+      .hero-cta {
+        left: 8.73%;
+        top: calc(50% + 10.2vw);
+        width: 22.54%;
+        height: 4.5vw;
+      }
+    }
+
+    .app {
+      min-height: 100vh;
+      background: #98c5f5;
+      padding: 12px 24px 76px;
+    }
+
+    .app-shell {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .app-intro {
+      padding: 38px 24px 18px;
+      background: #98c5f5;
+    }
+
+    .app-intro .app-header {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue-950);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .app-header h2 {
+      margin: 0;
+      color: var(--blue-950);
+      font-size: clamp(34px, 5vw, 54px);
+      letter-spacing: -0.04em;
+    }
+
+    .back-link {
+      color: var(--blue-950);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .card {
+      border: 1px solid #013081;
+      border-radius: 24px;
+      background:#98c5f5;
+      box-shadow: 0 18px 50px rgba(152, 197, 245, 0.10);
+    }
+
+    .calculator-card {
+      display: flex;
+      min-height: 340px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .card h3 {
+      margin: 0 0 20px;
+      color: var(--blue-950);
+      font-size: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .safety-notice {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 52px;
+      border: 1px solid #013081;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 0 14px;
+      outline: none;
+      transition: border 160ms ease, box-shadow 160ms ease;
+    }
+
+    input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #013081;
+      box-shadow: 0 0 0 4px rgba(1, 48, 129, 0.18);
+    }
+
+    .primary-button,
+    .add-button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 12px;
+      background:#013081;
+      color: var(--white);
+      cursor: url("cursor-mao.png") 19 1, pointer;
+      font-weight: 800;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .primary-button:hover,
+    .add-button:hover {
+      transform: translateY(-2px);
+      background:#013081;
+    }
+
+    .progress-card {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      min-height: 340px;
+      padding: 28px;
+      background:#98c5f5;
+      color: var(--text);
     }
 
-    .topo-imagem img{
-      width:100%;
-      height:auto;
-      max-width:none;
-      border-radius:0;
-      border:0;
-      display:block;
-      position: relative;
-      z-index: 1;
+    .progress-card h3 {
+      color: var(--blue-950);
     }
 
-    h1,h2,h3{
-      color:#003081;
+    .result {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      margin: 0 0 18px;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      line-height: 1.25;
     }
 
-    label{
-      display:block;
-      text-align:left;
-      margin-top:15px;
-      font-weight:bold;
-      color:#333;
+    .progress-track {
+      height: 16px;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid #013081;
+      background: #eef8fc;
     }
 
-    input,
-    select{
-      width:95%;
-      padding:12px;
-      margin-top:8px;
-      border-radius:10px;
-      border:1px solid #ccc;
-      font-size:16px;
-      box-sizing: border-box;
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background:#013081;
+      transition: width 420ms ease;
     }
 
-    button{
-      background:#003081;
-      color:white;
-      border:none;
-      padding:12px 20px;
-      border-radius:10px;
-      cursor:pointer;
-      margin-top:15px;
-      font-size:16px;
-      transition:0.3s;
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .add-button {
+      background:#013081;
+      color: var(--white);
+    }
+
+    .add-button:hover {
+      background:#013081;
+    }
+
+    .share-button {
       width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      border: 1px solid #013081;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--blue-950);
+      font: inherit;
+      font-weight: 800;
+      cursor: url("cursor-mao.png") 19 1, pointer;
     }
 
-    button:hover{
-      background:#003081;
+    .share-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
     }
 
-    .resultado{
-      margin-top:20px;
-      font-size:20px;
-      color:#333;
-      font-weight:bold;
+    .share-status {
+      min-height: 18px;
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
     }
 
-    .barra{
-      width:100%;
-      height:30px;
-      background:#ddd;
-      border-radius:20px;
-      overflow:hidden;
-      margin-top:20px;
+    .motivation {
+      min-height: 24px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-weight: 800;
     }
 
-    .progresso{
-      height:100%;
-      width:0%;
-      background:linear-gradient(90deg,#00c6ff,#0072ff);
-      transition:0.5s;
-      text-align:center;
-      color:white;
-      font-weight:bold;
-      line-height:30px;
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin: 22px 0;
     }
 
-    .copos{
-      margin-top:15px;
-      font-size:20px;
-      color:#333;
+    .stat-card {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 1px solid #013081;
+      border-radius: 20px;
+      background:#98c5f5;
+      color: var(--blue-950);
+      box-shadow: 0 18px 50px rgba(152, 197, 245, 0.10);
     }
 
-    .motivacao{
-      margin-top:20px;
+    .stat-icon {
+      font-size: 28px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 14px;
+      font-size: 30px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 44px 0 18px;
+      color: #013081;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+    }
+
+    .benefits {
+      padding: 48px 24px 12px;
+      background: #98c5f5;
+    }
+
+    .health-title {
+      margin-top: 8px;
+    }
+
+    .water-overview {
+      padding: 64px 24px;
+      background: #98c5f5;
+    }
+
+    .water-overview-shell {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .water-overview h2 {
+      margin: 0 0 14px;
+      color: #013081;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+    }
+
+    .water-overview-intro {
+      max-width: 860px;
+      margin: 0 0 28px;
+      color: #15304a;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .water-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .water-overview-card {
+      padding: 26px;
+      border: 1px solid #013081;
+      border-radius: 20px;
+      background: #98c5f5;
+      box-shadow: 0 18px 50px rgba(152, 197, 245, 0.10);
+    }
+
+    .water-overview-intro-card {
+      margin-bottom: 22px;
+    }
+
+    .water-overview-intro-card .water-overview-intro {
+      max-width: none;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .water-overview-card h3 {
+      margin: 0 0 12px;
+      color: var(--blue-950);
+    }
+
+    .water-overview-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .benefits-shell {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .benefits .section-title {
+      margin-top: 0;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit-card {
+      min-height: 220px;
+      padding: 28px;
+      border: 1px solid #013081;
+      border-radius: 24px;
+      background: #98c5f5;
+      box-shadow: 0 18px 50px rgba(152, 197, 245, 0.10);
+    }
+
+    .benefit-card .number {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 12px;
+      background:#98c5f5;
+      color: var(--blue-950);
+      font-weight: 900;
+    }
+
+    .benefit-card h3 {
+      margin: 22px 0 10px;
+      color: var(--blue-950);
+    }
+
+    .benefit-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .tool-grid,
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .wide-card {
+      grid-column: 1 / -1;
+    }
+
+    .tool-card,
+    .knowledge-card,
+    .region-card,
+    .water-facts {
+      padding: 28px;
+      border-radius: 24px;
+      background:#98c5f5;
+      box-shadow: 0 18px 50px rgba(152, 197, 245, 0.10);
+    }
+
+    .tool-card h3,
+    .knowledge-card h3,
+    .region-card h3,
+    .water-facts h3 {
+      margin: 0 0 18px;
+      color: var(--blue-950);
+    }
+
+    .info-pegada-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .info-pegada-grid .info-card {
+      border: 1px solid #0b3b75;
+      border-radius: 12px;
+      padding: 20px 24px;
+      background: transparent;
+    }
+
+    .info-pegada-grid h3 {
+      margin: 0 0 10px;
+      color: #062854;
+      font-size: 1.05rem;
+    }
+
+    .info-pegada-grid p {
+      max-width: 75ch;
+      margin: 0;
+      color: #0d3b66;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .calc-fields {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .footprint-result {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid #013081;
+      border-radius: 16px;
+      background: #98c5f5;
+      color: var(--blue-950);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .myths details {
+      border-bottom: 1px solid #013081;
+      padding: 14px 0;
+    }
+
+    .myths details:last-child {
+      border-bottom: 0;
+    }
+
+    .myths summary {
+      color: var(--blue-950);
+      cursor: pointer;
+      cursor: url("cursor-mao.png") 19 1, pointer;
+      font-weight: 800;
+    }
+
+    .myths summary::after {
+      content: "";
+    }
+
+    .myths details[open] summary::after {
+      content: attr(data-verdict);
+      color: var(--blue-950);
+    }
+
+    .myths details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hydration-table {
+      width: 100%;
+      border: 1px solid #013081;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .hydration-table th,
+    .hydration-table td {
+      padding: 12px;
+      border-right: 1px solid #013081;
+      border-bottom: 1px solid #013081;
+      text-align: left;
+    }
+
+    .hydration-table th:last-child,
+    .hydration-table td:last-child {
+      border-right: 0;
+    }
+
+    .hydration-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .hydration-table th {
+      background-color: rgba(6, 40, 84, 0.08);
+      color: var(--blue-950);
+    }
+
+    .region-map {
+      position: relative;
+      min-height: 240px;
+      overflow: hidden;
+      border-radius: 18px;
+      background:#98c5f5;
+      box-shadow: 0 4px 12px rgba(6, 40, 84, 0.15);
+    }
+
+    .region-map img {
+      width: 100%;
+      height: 300px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .region-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .region-gallery .region-map img {
+      height: 260px;
+    }
+
+    .region-caption {
+      margin: 10px 0 18px;
+      color: #013081;
+      font-size: 13px;
+    }
+
+    .region-card > h3 {
+      margin-bottom: 24px;
+    }
+
+    .region-card > p {
+      max-width: 80ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .fact {
+      padding: 18px;
+      border: 1px solid #013081;
+      border-radius: 16px;
+      background: #98c5f5;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--blue-950);
+      font-size: 28px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .regional-facts {
+      margin-top: 18px;
+    }
+
+    .region-card > .regional-fact-source {
+      margin: 14px 0 18px;
+      font-size: 12px;
+    }
+
+    .regional-fact-source a {
+      color: var(--blue-950);
+      font-weight: 700;
+    }
+
+    .challenge-card {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 28px;
+      border-radius: 24px;
+      background: #98c5f5;
+    }
+
+    .challenge:last-child {
+      grid-column: 2;
+    }
+
+    .challenge {
+      padding: 18px;
+      border: 1px solid #013081;
+      border-radius: 16px;
+      background: #98c5f5;
+    }
+
+    .challenge strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue-950);
+    }
+
+    .challenge span {
+      color: var(--muted);
+    }
+
+    .challenge-button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px solid #013081;
+      border-radius: 999px;
+      background:#98c5f5;
+      color: var(--blue-950);
+      font: inherit;
+      font-weight: 800;
+      cursor: url("cursor-mao.png") 19 1, pointer;
+      transition: 0.2s ease;
+    }
+
+    .challenge-button:hover {
+      border-color: #013081;
+      transform: translateY(-1px);
+    }
+
+    .mini-quiz {
+      margin: 28px 0;
+      padding: 24px;
+      border: 1px solid #013081;
+      border-radius: 24px;
+      background: #98c5f5;
+    }
+
+    .mini-quiz h2 {
+      margin: 0 0 8px;
+      color: var(--blue-950);
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    .quiz-progress {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .mini-quiz h3 {
+      margin: 0 0 16px;
+      color: var(--blue-950);
       font-size: 20px;
-      color:#003081;
-      font-weight:bold;
     }
 
-    .dicas,
-    .importancia,
-    .cadastro-email,
-    .meta-section{
-      margin-top:20px;
-      text-align:left;
-      background:#f5f9ff;
-      padding: 18px 20px;
-      border-radius:18px;
-      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .meta-section{
-      display:none;
-      background:#ffffff;
+    .quiz-option {
+      min-height: 52px;
+      padding: 12px;
+      border: 1px solid #013081;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      cursor: url("cursor-mao.png") 19 1, pointer;
+      transition: transform 160ms ease, background 160ms ease;
     }
 
-    .btn-primary,
-    .nav-buttons button,
-    button[type="submit"]{
-      width:100%;
-      max-width:100%;
-      padding:14px 20px;
-      border-radius:12px;
-      background:#003081;
-      color:#fff;
-      border:none;
-      cursor:pointer;
-      font-size:16px;
-      transition:background 0.25s ease;
+    .quiz-option:hover:not(:disabled) {
+      transform: translateY(-2px);
     }
 
-    .btn-primary:hover,
-    .nav-buttons button:hover,
-    button[type="submit"]:hover{
-      background:#001f5f;
+    .quiz-option:disabled {
+      cursor: default;
     }
 
-    label{
-      display:block;
-      margin-top:16px;
-      font-weight:700;
-      color:#222;
+    .quiz-option.is-correct {
+      border-color: #16866b;
+      background: #16866b;
+      color: #ffffff;
     }
 
-    input,
-    select{
-      width:100%;
-      padding:14px 16px;
-      margin-top:8px;
-      border-radius:12px;
-      border:1px solid #c5d4f3;
-      font-size:16px;
-      box-sizing: border-box;
-      background:#fbfdff;
+    .quiz-option.is-incorrect {
+      border-color: #9c3847;
+      background: #9c3847;
+      color: #ffffff;
     }
 
-    .section-card{
-      margin-top:16px;
+    .quiz-feedback {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: var(--text);
+      line-height: 1.5;
     }
 
-    ul{
-      padding-left:20px;
-      margin:12px 0 0 0;
+    .quiz-next {
+      width: auto;
+      min-width: 180px;
+      padding: 0 18px;
     }
 
-    li{
-      margin-bottom:10px;
+    .quiz-next[hidden] {
+      display: none;
     }
 
-    /* caixa branca atrás do título principal */
-    .titulo-lembrete {
-      background: #ffffff !important;
-      color: #003081 !important;
-      padding: 8px 12px;
-      border-radius: 10px;
-      display: inline-block;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-      margin-bottom: 10px;
+    .quiz-share {
+      width: auto;
+      min-width: 180px;
+      margin-left: 10px;
     }
 
-    /* Navegação sobre a imagem */
-    .nav-buttons{
-      position:absolute;
-      top:24px;
-      left:50%;
-      transform:translateX(-50%);
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:8px;
-      margin:0;
-      background:rgba(255,255,255,0.85);
-      padding:6px;
-      border-radius:12px;
-      z-index:100;
-      box-shadow:0 4px 12px rgba(0,0,0,0.15);
-      pointer-events:auto;
+    .quiz-share[hidden] {
+      display: none;
     }
 
-    .nav-buttons button{
-      width:auto !important;
-      padding:8px 12px;
-      border-radius:8px;
-      background:transparent;
-      color:#003081;
-      border:2px solid #003081;
-      cursor:pointer;
-      font-weight:600;
-      pointer-events:auto;
+    .quiz-share-status {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .nav-buttons button:hover{
-      background:#003081;
-      color:white;
+    .quiz-source {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
     }
 
-    /* RESPONSIVIDADE PARA TABLETS */
-    @media (max-width: 768px) {
-      
-      .container{
-        width: calc(100% - 40px);
-        padding: 25px;
-        margin: 15px;
-        border-radius: 15px;
-      }
-
-      body {
-        font-size: 16px;
-      }
-
-      h2, h3 {
-        font-size: 20px;
-      }
-
-      .nav-buttons {
-        /* subir os botões para ficarem acima da imagem em telas menores */
-        top: -8px;
-        gap: 6px;
-        padding: 4px;
-        z-index: 100;
-      }
-
-      .nav-buttons button {
-        padding: 6px 10px;
-        font-size: 13px;
-        border-radius: 6px;
-      }
-
-      input, select {
-        font-size: 16px;
-        padding: 12px 14px;
-      }
-
-      button {
-        padding: 12px 16px;
-        font-size: 15px;
-      }
-
-      .dicas, .importancia, .cadastro-email, .meta-section {
-        padding: 15px 16px;
-        margin-top: 15px;
-      }
-
-      ul {
-        padding-left: 18px;
-      }
-
-      li {
-        margin-bottom: 8px;
-        font-size: 15px;
-      }
+    .quiz-source a {
+      color: var(--blue-950);
+      font-weight: 700;
     }
 
-    /* RESPONSIVIDADE PARA CELULARES PEQUENOS (até 576px) */
-    @media (max-width: 576px) {
+    .challenge.completed {
+      border-color: #013081;
+      background: #013081;
+    }
 
-      body {
-        font-size: 15px;
-        padding: 0;
-        margin: 0;
+    .challenge.completed strong,
+    .challenge.completed span {
+      color: #ffffff;
+    }
+
+    .challenge.completed .challenge-button {
+      border-color: #013081;
+      background: #98c5f5;
+      color: #013081;
+    }
+
+    .impactos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 22px 0 24px;
+    }
+
+    .card-interativo {
+      padding: 20px 24px;
+      border: 1px solid #0b3b75;
+      border-radius: 12px;
+      background: transparent;
+    }
+
+    .card-interativo h3 {
+      margin: 0 0 10px;
+      color: #062854;
+      font-size: 1.05rem;
+    }
+
+    .lista-impactos {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lista-impactos li {
+      padding: 8px 0;
+      border-bottom: 1px solid #013081;
+      color: #0d3b66;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .lista-impactos li:last-child {
+      border-bottom: 0;
+    }
+
+    .titulo-desafios {
+      margin: 0 0 18px;
+      color: var(--blue-950);
+      font-size: clamp(28px, 4vw, 40px);
+    }
+
+    .site-footer {
+      padding: 48px 24px 32px;
+      background: linear-gradient(120deg,#3691df 0%, #2658a0 48%, #013081 100%);
+      color: #ffffff;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.25fr 1.25fr 1fr;
+      gap: clamp(20px, 3vw, 40px);
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .footer-column {
+      min-width: 0;
+    }
+
+    .footer-column h2 {
+      margin: 0 0 14px;
+      color: #ffffff;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .footer-column p {
+      margin: 0 0 12px;
+      color: #eef8fc;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-column ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-column[aria-labelledby="footer-navigation"] ul {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .footer-column a {
+      color: #e2f4ff;
+      font-size: 14px;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-column a:hover {
+      color: #ffffff;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+      background: #013081;
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: url("cursor-mao.png") 19 1, pointer;
+      box-shadow: 0 4px 14px rgba(1, 48, 129, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        min-height: 100svh;
       }
 
-      .topo-imagem {
-        margin-bottom: 0;
+      .hero-image {
+        object-position: 58% center;
       }
 
-      .container {
-        width: 100%;
-        padding: 20px;
-        margin: 0;
-        border-radius: 15px 15px 0 0;
-        box-shadow: 0 -2px 15px rgba(0,0,0,0.2);
-        background: #003081;
-        color: #000000;
-        display: flex;
-        flex-direction: column;
+      .hero::after {
+        background: linear-gradient(180deg, rgba(1, 48, 129, 0.08), rgba(1, 48, 129, 0.86));
       }
 
-      h1, h2, h3 {
-        font-size: 18px;
-        margin: 15px 0 10px 0;
-        color: #003081; ;
-      }
-
-      .titulo-lembrete {
-        background: #ffffff !important;
-        color: #003081 !important;
-      }
-
-      label {
-        color: #003081;
-        font-size: 14px;
-        margin-top: 12px;
-      }
-
-      .resultado {
-        color:  #003081;
-        font-size: 18px;
-        margin-top: 15px;
-      }
-
-      .copos {
-        color: #003081;
-        font-size: 16px;
-        margin-top: 12px;
-      }
-
-      .motivacao {
-        color: #003081;
-        font-size: 16px;
-        margin-top: 15px;
-      }
-
-      .dicas, .importancia, .cadastro-email, .meta-section {
-        background: #f5f9ff;
-        color:  #003081;
-        padding: 14px 15px;
-        margin-top: 12px;
-        border-radius: 12px;
-      }
-
-      .dicas h2, .importancia h2, .cadastro-email h3 {
-        color:  #003081;
-      }
-
-      .meta-section {
-        background: #ffffff;
-        color: #003081;
-      }
-
-      .meta-section h2 {
-        color:  #003081;
-      }
-
-      .sobre-nos {
-        background: #f5f9ff !important;
-        color: #003081; 
-      }
-
-      .sobre-nos h2 {
-        color: #003081;
-      }
-
-      .sobre-nos p {
-        color:  #003081;
-        font-size: 14px;
-        line-height: 1.5;
-      }
-
-      ul {
-        padding-left: 16px;
-        margin: 8px 0 0 0;
-      }
-
-      li {
-        margin-bottom: 8px;
-        font-size: 14px;
-        line-height: 1.5;
-        color:  #003081;
-      }
-
-      .nav-buttons {
-        /* subir ainda mais nos celulares pequenos */
-        top: -16px;
-        left: 50%;
-        transform: translateX(-50%);
-        gap: 4px;
-        padding: 4px;
-        background: rgba(255,255,255,0.95);
-        flex-direction: row;
-        flex-wrap: wrap;
-        width: 95%;
-        max-width: 100%;
-        z-index: 100;
-      }
-
-      .nav-buttons button {
+      .hero-cta {
+        top: auto;
+        right: 24px;
+        bottom: 40px;
+        left: 24px;
         width: auto;
-        padding: 6px 8px;
+        height: 64px;
+        min-height: 60px;
+        font-size: 17px;
+      }
+
+      .hero h1 {
+        max-width: 410px;
+        font-size: clamp(42px, 13vw, 68px);
+      }
+
+      .dashboard,
+      .impactos-grid,
+      .tool-grid,
+      .knowledge-grid,
+      .quick-stats,
+      .benefit-grid,
+      .water-overview-grid,
+      .challenge-card,
+      .regional-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .info-pegada-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .challenge:last-child {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-footer {
+        padding: 36px 20px 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .app {
+        padding: 12px 14px 48px;
+      }
+
+      .app-header {
+        align-items: start;
+        margin-bottom: 8px;
+      }
+
+      .back-link {
+        display: none;
+      }
+
+      .calculator-card,
+      .progress-card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .calculator-card,
+      .progress-card {
+        min-height: 0;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-fields,
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .region-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-kicker {
         font-size: 11px;
-        border-radius: 6px;
-        border: 1.5px solid #003081;
       }
 
-      .nav-buttons button:hover {
-        background: #003081;
-        color: white;
+      .hero p {
+        max-width: 330px;
       }
 
-      input, select {
-        width: 100%;
-        padding: 12px 14px;
-        margin-top: 8px;
-        font-size: 16px;
-        border-radius: 10px;
-      }
-
-      button, .btn-primary, button[type="submit"] {
-        width: 100%;
-        padding: 12px 16px;
-        font-size: 15px;
-        margin-top: 12px;
-        border-radius: 10px;
-      }
-
-      .barra {
-        height: 28px;
-        margin-top: 15px;
-      }
-
-      .progresso {
-        line-height: 28px;
-        font-size: 12px;
-      }
-
-      #sobre {
-        font-size: 14px;
-      }
-
-      input[type="email"], input[type="number"] {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-      }
-
-      /* Garante boa legibilidade no mobile */
-      #emailMessage {
-        font-size: 13px !important;
-        margin-top: 12px !important;
-        color: #000000 !important;
-      }
     }
-
-    /* RESPONSIVIDADE PARA CELULARES MUITO PEQUENOS (até 360px) */
-    @media (max-width: 360px) {
-
-      .container {
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        color: #000000;
-      }
-
-      h1, h2, h3 {
-        font-size: 16px;
-        color: #000000;
-      }
-
-      .nav-buttons {
-        top: -20px; /* subir mais para não cobrir a imagem */
-      }
-
-      .nav-buttons button {
-        padding: 5px 7px;
-        font-size: 10px;
-      }
-
-      input, select, button {
-        font-size: 15px;
-      }
-
-      label {
-        font-size: 13px;
-        color: #000000;
-      }
-
-      ul {
-        padding-left: 14px;
-      }
-
-      li {
-        font-size: 13px;
-        margin-bottom: 6px;
-        color: #000000;
-      }
-
-      .resultado, .copos, .motivacao {
-        font-size: 15px;
-        color: #000000;
-      }
-    }
-
-  
 
   </style>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/index.min.js"></script>
-  <script>
-    if(window.emailjs){ emailjs.init({publicKey:'Z7ml7m6Xm3SEcLVHm'}); }
-  </script>
+
 </head>
 
 <body>
-
-  <div class="topo-imagem">
-    <img src="cabe3.png" alt="Imagem do aplicativo">
-    <div class="nav-buttons">
-      <button type="button" onclick="navigateTo('top')">Início</button>
-      <button type="button" onclick="navigateTo('sobre')">Sobre Nós</button>
-      <button type="button" onclick="navigateTo('dicas')">Dicas</button>
-      <button type="button" onclick="navigateTo('importancia')">Ações</button>
-      <button type="button" onclick="navigateTo('contato')">Contato</button>
-    </div>
-  </div>
-
-  <div class="container">
-
-    <h2 class="titulo-lembrete">💧 Lembrete de Água</h2>
-
-   
-    <div id="sobre" class="sobre-nos" style="margin-top:10px; text-align:left; background:#f5f9ff; padding:15px; border-radius:15px;">
-      <h2>ℹ️ Sobre Nós</h2>
-      <p>Somos um site para ajudar você a lembrar de beber água diariamente e ensinar como fazer um bom uso da água.</p>
-    </div>
-
-    <!-- DICAS -->
-    <div id="dicas" class="dicas">
-
-      <h2>🔹 Dicas para beber mais água</h2>
-
-      <ul>
-        <li>Leve uma garrafinha para todos os lugares</li>
-        <li>Beba água logo ao acordar</li>
-        <li>Use alarmes durante o dia</li>
-        <li>Adicione limão ou hortelã para dar sabor</li>
-        <li>Beba água antes das refeições</li>
-      </ul>
-
-    </div>
-
-    <!-- IMPORTÂNCIA -->
-    <div id="importancia" class="importancia">
-
-      <h2>🌍 Principais Ações de Economia</h2>
-
-      <ul>
-        <li>Banho rápido: limite o tempo no chuveiro a 5 minutos.</li>
-        <li>Registro fechado: desligue a água ao se ensaboar.</li>
-        <li>Torneira fechada: não deixe a água correr ao escovar os dentes.</li>
-        <li>Descarga consciente: use apenas o necessário e evite jogar lixo no vaso.</li>
-        <li>Enxágue coletivo: ensaboe toda a louça antes de abrir a torneira.</li>
-        <li>Acúmulo de roupas: espere juntar muitas peças para ligar a máquina.</li>
-        <li>Reuso de água: use o descarte da máquina para lavar o chão.</li>
-      </ul>
-
-      <button type="button" class="btn-primary" onclick="toggleMeta()">
-        Cálculo
-      </button>
-
-    </div>
-
-    <section id="meta" class="meta-section">
-      <h2>📊 Cálculo diário</h2>
-
-      <label for="peso">
-        Digite seu peso
-      </label>
-      <input type="number" id="peso" placeholder="Ex: 70" />
-
-      <label for="unidade">
-        Escolha a unidade do peso
-      </label>
-      <select id="unidade">
-        <option value="kg">Quilogramas (kg)</option>
-        <option value="lb">Libras (lb)</option>
-      </select>
-
-      <button type="button" class="btn-primary" onclick="calcularAgua()">
-        Calcular Meta 💧
-      </button>
-
-      <div class="resultado" id="resultado"></div>
-
-      <div class="barra">
-        <div class="progresso" id="progresso">0%</div>
-      </div>
-
-      <div class="copos">
-        🥤 Copos tomados: <span id="copos">0</span>
-      </div>
-
-      <div class="copos">
-        💧 Água bebida: <span id="agua">0</span> ml
-      </div>
-
-      <button type="button" class="btn-primary" onclick="beberAgua()">
-        +200ml 💧
-      </button>
-
-      <div class="motivacao" id="motivacao"></div>
+  <main>
+    <section class="hero" id="inicio" aria-label="Apresentacao">
+      <img class="hero-image" src="cabe3.png" alt="Campanha sobre a importancia da agua">
+      <nav class="navbar" aria-label="Navegação principal">
+        <a class="nav-logo" href="#inicio">
+          <span aria-hidden="true"></span> Água & Vida
+        </a>
+        <ul class="nav-links">
+          <li><a href="#health-section">Saúde</a></li>
+          <li><a href="#daily-water-goal">Meta Diária</a></li>
+          <li><a href="#footprint-calculator">Pegada Hídrica</a></li>
+          <li class="nav-quiz-link"><a href="#quiz-agua">Quiz</a></li>
+          <li><a href="#desafios">Desafios</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+      <a class="hero-cta" href="#beneficios">
+        <span>Descubra por quê</span>
+        <span class="hero-cta-arrow" aria-hidden="true">›</span>
+      </a>
     </section>
 
-    <!-- FORMULÁRIO DE CADASTRO DE EMAIL -->
-    <div id="contato" class="cadastro-email">
-      <h3>📩 Receba notificações</h3>
-      <form id="emailForm" onsubmit="return sendEmail(event)">
-        <label for="email">Seu melhor e-mail:</label>
-        <input type="email" name="email" id="email" placeholder="seuemail@email.com" required />
-        <button type="submit">Cadastrar</button>
-        <div id="emailMessage" style="margin-top:14px; color:#004085; font-weight:700;"></div>
-      </form>
+    <section class="app-intro" aria-labelledby="app-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Sua rotina hidratada</p>
+          <h2 id="app-title">Hidratação</h2>
+        </div>
+      
+      </header>
+    </section>
+
+    <section class="water-overview" aria-labelledby="water-overview-title">
+      <div class="water-overview-shell">
+        <h2 id="water-overview-title">A água e sua importância</h2>
+        <article class="water-overview-card water-overview-intro-card">
+          <p class="water-overview-intro">A água (H₂O) é essencial para a vida e cobre cerca de 70% da superfície da Terra. Ela sustenta ecossistemas, participa de processos vitais e é indispensável para as atividades humanas. A água é a única substância presente naturalmente na Terra nos três estados físicos (sólido, líquido e gasoso), e o gelo flutua porque é menos denso que a água líquida.</p>
+        </article>
+        <div class="water-overview-grid">
+          <article class="water-overview-card">
+            <h3 id="water-characteristics">Características principais</h3>
+            <p>A molécula de água é formada por dois átomos de hidrogênio e um de oxigênio. A água pode ser encontrada nos estados sólido, líquido e gasoso e, por dissolver muitas substâncias, é importante em inúmeros processos naturais e biológicos.</p>
+          </article>
+          <article class="water-overview-card">
+            <h3 id="water-distribution">Distribuição e usos</h3>
+            <p>A maior parte da água do planeta é salgada e está nos oceanos. Apenas uma pequena parcela é doce, e boa parte dela está congelada ou armazenada no subsolo. Usamos água no consumo diário, na agricultura, na indústria e na geração de energia.</p>
+          </article>
+          <article class="water-overview-card">
+            <h3 id="water-care">Cuidados e importância</h3>
+            <p>Cuidar da água significa evitar desperdícios, prevenir a poluição e proteger rios, nascentes e áreas naturais. Essas atitudes ajudam a conservar os ecossistemas e a manter água de qualidade disponível para as pessoas e as futuras gerações.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-labelledby="beneficios">
+      <div class="benefits-shell">
+        <h2 class="section-title" id="beneficios">Por que cuidar da hidratação?</h2>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="number">01</span>
+            <h3 id="benefit-energy">Mais energia</h3>
+            <p>Uma boa hidratação ajuda o corpo e a mente a funcionarem com disposição ao longo do dia.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="number">02</span>
+            <h3 id="benefit-focus">Melhor concentração</h3>
+            <p>Beber água regularmente pode ajudar a manter o foco em estudos, trabalho e atividades físicas.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="number">03</span>
+            <h3 id="benefit-balance">Corpo em equilíbrio</h3>
+            <p>A água participa da temperatura corporal, da digestão e do transporte de nutrientes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="app" id="aplicativo" aria-labelledby="app-title">
+      <div class="app-shell">
+        <h2 class="section-title health-title" id="health-section">Saúde e hidratação</h2>
+        <div class="knowledge-grid">
+          <article class="knowledge-card myths">
+            <h3 id="myths-and-truths">Mitos e verdades</h3>
+            <details data-verdict="MITO">
+              <summary>Beber água em jejum faz mais bem?</summary>
+              <p>Mito. A água é importante ao acordar, mas não existe uma regra obrigatória de jejum. O ideal é manter a hidratação ao longo do dia.</p>
+            </details>
+            <details data-verdict="MITO">
+              <summary>Água com limão hidrata melhor?</summary>
+              <p>Mito.Ela também hidrata, mas não possui um efeito especial superior à água pura. Atenção a dentes sensíveis devido à acidez.</p>
+            </details>
+            <details data-verdict="MITO">
+              <summary>Água alcalina é sempre melhor?</summary>
+              <p>Mito.Para pessoas saudáveis, não há evidência de que seja necessária. Água filtrada, mineral segura ou água da rede tratada podem fazer parte da rotina.</p>
+            </details>
+            <details data-verdict="VERDADE">
+              <summary>Frutas e alimentos contam na hidratação diária?</summary>
+              <p>Verdade. Alimentos ricos em água, como melancia, laranja, pepino e sopas, ajudam a complementar a ingestão diária de líquidos do organismo.</p>
+            </details>
+            <details data-verdict="MITO">
+              <summary>Beber água durante as refeições faz mal?</summary>
+              <p>Mito. Em quantidades moderadas, como cerca de um copo, a água não prejudica a digestão e pode ajudar a dissolver os alimentos.</p>
+            </details>
+            <details data-verdict="VERDADE">
+              <summary>Sentir sede já é um sinal de desidratação?</summary>
+              <p>Verdade. A sede é um alerta do organismo de que os níveis de água podem estar baixando. Por isso, o ideal é beber água aos poucos ao longo do dia.</p>
+            </details>
+          </article>
+
+          <article class="knowledge-card">
+            <h3 id="dehydration-signs">Sinais de desidratação</h3>
+            <table class="hydration-table">
+              <thead>
+                <tr>
+                  <th>Sinal</th>
+                  <th>O que observar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Urina</td>
+                  <td>Cor muito escura e/ou pouca frequência.</td>
+                </tr>
+                <tr>
+                  <td>Cabeça</td>
+                  <td>Dor de cabeça ou tontura persistente.</td>
+                </tr>
+                <tr>
+                  <td>Energia</td>
+                  <td>Fadiga, boca seca ou fraqueza incomum.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <h2 class="section-title" id="regional-water">Água na sua região</h2>
+        <div class="tool-grid">
+          <article class="region-card wide-card">
+            <h3 id="araguari-water">Água em Indianópolis e no Rio Araguari</h3>
+            <div class="region-gallery">
+              <div>
+                <div class="region-map">
+                  <img src="Rio-araguari.jpg" alt="Rio Araguari rodeado por vegetação">
+                </div>
+                <p class="region-caption">Rio Araguari</p>
+              </div>
+              <div>
+                <div class="region-map">
+                  <img src="cachoeira2.jpg" alt="Cachoeira em Indianópolis">
+                </div>
+                <p class="region-caption">Cachoeira de Indianópolis </p>
+              </div>
+            </div>
+            <p>A região de Indianópolis integra o contexto da Bacia do Rio Araguari e de seus afluentes. Preservar nascentes, matas ciliares e cursos de água ajuda a manter a qualidade e o volume dos recursos disponíveis.</p>
+            <div class="fact-grid regional-facts" aria-label="Dados sobre a Bacia do Rio Araguari">
+              <article class="fact">
+                <strong>Desde 1998</strong>
+                <span>O Comitê da Bacia Hidrográfica do Rio Araguari foi criado em 22 de setembro de 1998.</span>
+              </article>
+              <article class="fact">
+                <strong>Em Minas Gerais</strong>
+                <span>O Rio Araguari e seus afluentes estão localizados no estado de Minas Gerais.</span>
+              </article>
+              <article class="fact">
+                <strong>Usos múltiplos</strong>
+                <span>As águas da bacia apoiam o abastecimento, a produção e o aproveitamento hidrelétrico.</span>
+              </article>
+            </div>
+            <p class="regional-fact-source">Fonte: <a href="https://cbharaguari.org.br/comunicacao/perguntas-frequentes" target="_blank" rel="noopener noreferrer">Comitê da Bacia Hidrográfica do Rio Araguari — Perguntas frequentes</a>.</p>
+          </article>
+        </div>
+
+        <div class="dashboard" id="calculadora">
+          <div class="card calculator-card">
+            <h3 id="daily-water-goal">Calcule sua meta diária</h3>
+            <div class="form-grid">
+              <div>
+                <label for="idade">Sua idade</label>
+                <input type="number" id="idade" min="1" max="120" step="1" placeholder="Ex: 30">
+              </div>
+              <div>
+                <label for="peso">Seu peso</label>
+                <input type="number" id="peso" min="1" step="0.1" placeholder="Ex: 70">
+              </div>
+              <div>
+                <label for="unidade">Unidade</label>
+                <select id="unidade">
+                  <option value="kg">Quilogramas (kg)</option>
+                  <option value="lb">Libras (lb)</option>
+                </select>
+              </div>
+              <div>
+                <label for="atividade">Atividade física</label>
+                <select id="atividade">
+                  
+                  <option value="não pratico">Não pratico</option>
+                
+                  <option value="leve">Leve</option>
+                  <option value="moderada">Moderada</option>
+                  <option value="intensa">Intensa</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-button" type="button" id="calcular">Calcular meta de água</button>
+            <p class="safety-notice">Esta calculadora fornece apenas uma estimativa geral por idade e peso. Urina amarelo-clara pode ser uma referência prática, mas a cor varia e não substitui avaliação profissional. Gestantes, lactantes e pessoas com doenças renais ou cardíacas precisam de orientação individualizada.</p>
+          </div>
+
+          <div class="card progress-card">
+            <h3 id="daily-progress">Progresso de hoje</h3>
+            <div class="result" id="resultado">Seu progresso diário</div>
+            <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progresso diário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progresso"></div>
+            </div>
+            <div class="progress-info">
+              <span id="agua">0 ml</span>
+              <span id="porcentagem">0%</span>
+            </div>
+            <button class="add-button" type="button" id="beber">+ 200 ml de água</button>
+            <button class="share-button" type="button" id="share-water-goal" disabled aria-describedby="share-status">Compartilhar em redes sociais</button>
+            <p class="share-status" id="share-status" aria-live="polite">Calcule sua meta diária para compartilhar.</p>
+            <p class="motivation" id="motivacao"></p>
+          </div>
+        </div>
+
+        <div class="quick-stats" aria-label="Resumo diário">
+          <div class="stat-card">
+            <span class="stat-icon">💧</span>
+            <strong id="statAgua">0 ml</strong>
+            <span>Consumidos hoje</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🎯</span>
+            <strong id="statMeta">Não definida</strong>
+            <span>Sua meta diária</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🥤</span>
+            <strong id="statCopos">0 copos</strong>
+            <span>Próximo copo mantém o ritmo</span>
+          </div>
+        </div>
+
+        <h2 class="section-title" id="footprint-calculator">Calculadora de Pegada Hídrica</h2>
+        <div class="tool-grid">
+          <article class="tool-card wide-card">
+            <div class="info-pegada-grid">
+              <article class="info-card">
+                <h3 id="footprint-definition">O que é a Pegada Hídrica?</h3>
+                <p>Pegada hídrica é o volume total de água doce usado, direta ou indiretamente, para produzir os bens e serviços consumidos por uma pessoa, empresa, comunidade ou país. Criado em 2002 pelo pesquisador Arjen Hoekstra, o indicador ajuda a enxergar o consumo "invisível" de água ao longo de toda a cadeia produtiva.</p>
+              </article>
+              <article class="info-card">
+                <h3 id="food-to-save-example">Exemplo real: Food to Save</h3>
+                <p>A Food to Save é uma empresa brasileira que conecta estabelecimentos e consumidores para vender alimentos próximos do vencimento ou em excedente. Ao incentivar o aproveitamento desses produtos, ela pode ajudar a reduzir o desperdício e a água embutida na produção dos alimentos descartados. Esse é um exemplo do impacto positivo de evitar desperdícios; não representa um cálculo oficial da empresa sobre litros de água economizados.</p>
+              </article>
+            </div>
+            <div class="calc-fields">
+              <div>
+                <label for="banhoMinutos">Tempo no banho</label>
+                <select id="banhoMinutos">
+                  <option value="5">5 minutos</option>
+                  <option value="10" selected>10 minutos</option>
+                  <option value="15">15 minutos</option>
+                  <option value="20">20 minutos</option>
+                </select>
+              </div>
+              <div>
+                <label for="lavagens">Lavagens de roupa por semana</label>
+                <select id="lavagens">
+                  <option value="1">1 vez</option>
+                  <option value="3" selected>3 vezes</option>
+                  <option value="5">5 vezes</option>
+                  <option value="7">Todos os dias</option>
+                </select>
+              </div>
+              <div>
+                <label for="carne">Consumo de carne</label>
+                <select id="carne">
+                  <option value="0">Nunca</option>
+                  <option value="0">Quase nunca</option>
+                  <option value="1" selected>Algumas vezes por semana</option>
+                  <option value="2">Todos os dias</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-button" type="button" id="calcularPegada">Calcular pegada hídrica</button>
+            <div class="footprint-result" id="resultadoPegada">Escolha seus hábitos para estimar o consumo.</div>
+          </article>
+        </div>
+
+        <h2 class="section-title" id="water-data">Dados sobre a água</h2>
+        <div class="water-facts wide-card">
+          <div class="fact-grid">
+            <div class="fact">
+              <strong>≈ 2,5%</strong>
+              <span>Da água da Terra é doce; a maior parte está em geleiras e aquíferos.</span>
+            </div>
+            <div class="fact">
+              <strong>Todo dia</strong>
+              <span>Pequenas ações em casa ajudam a reduzir perdas e desperdícios.</span>
+            </div>
+            <div class="fact">
+              <strong>1 copo</strong>
+              <span>De água economizada por dia equivale a 365 copos por ano.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="impactos-grid">
+          <article class="card-interativo">
+            <h3>O impacto da hidratação no corpo</h3>
+            <ul class="lista-impactos">
+              <li><strong>Melhora o foco:</strong> Apenas 2% de desidratação já reduz a concentração e a memória.</li>
+              <li><strong>Mais disposição:</strong> A água transporta nutrientes e oxigênio, combatendo o cansaço.</li>
+              <li><strong>Regula o organismo:</strong> Ajuda na digestão e no controle da temperatura corporal.</li>
+              <li><strong>Pele e imunidade:</strong> Mantém as células hidratadas e auxilia na eliminação de toxinas.</li>
+            </ul>
+          </article>
+
+          <article class="card-interativo">
+            <h3>Quanto custa cada hábito?</h3>
+            <ul class="lista-impactos">
+              <li><strong>Banho longo:</strong> 15 minutos com registro aberto gastam cerca de 135 litros de água.</li>
+              <li><strong>Torneira aberta:</strong> Escovar os dentes com a água correndo desperdiça até 12 litros.</li>
+              <li><strong>Lavar louça:</strong> Ensaboar com a torneira aberta gasta mais de 100 litros em 15 minutos.</li>
+              <li><strong>Vazamentos:</strong> Uma torneira pingando desperdiça mais de 40 litros por dia.</li>
+            </ul>
+          </article>
+        </div>
+
+        <section class="mini-quiz" id="quiz-agua" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Mini-quiz: teste seus conhecimentos</h2>
+          <p class="quiz-progress" id="quiz-progress" aria-live="polite"></p>
+          <h3 id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          <button class="primary-button quiz-next" id="quiz-next" type="button" hidden>Próxima pergunta</button>
+          <button class="primary-button quiz-share" id="quiz-share" type="button" hidden aria-describedby="quiz-share-status">Compartilhar resultado</button>
+          <p class="quiz-share-status" id="quiz-share-status" aria-live="polite"></p>
+          <p class="quiz-source">Fontes: <a href="https://www.waterfootprint.org/time-for-action/what-can-consumers-do/" target="_blank" rel="noopener noreferrer">Water Footprint Network</a> e <a href="https://cbharaguari.org.br/comunicacao/perguntas-frequentes" target="_blank" rel="noopener noreferrer">CBH Araguari</a>.</p>
+        </section>
+
+        <h2 class="titulo-desafios" id="weekly-challenges-title">Desafios da semana</h2>
+        <div class="challenge-card" id="desafios">
+            <div class="challenge" data-day="1">
+              <strong>Dia 1 · Começo leve</strong>
+              <span>Beba um copo de água ao acordar.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="2">
+              <strong>Dia 2 · Sempre com você</strong>
+              <span>Leve sua garrafinha para todos os lugares.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="3">
+              <strong>Dia 3 · Consciência</strong>
+              <span>Feche a torneira enquanto escova os dentes.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="4">
+              <strong>Dia 4 · Banho rápido</strong>
+              <span>Diminua o tempo do banho e feche o registro ao se ensaboar.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="5">
+              <strong>Dia 5 · Louça consciente</strong>
+              <span>Ensaboe toda a louça antes de abrir a torneira para enxaguar.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="6">
+              <strong>Dia 6 · Lavagem completa</strong>
+              <span>Espere juntar muitas peças de roupa antes de usar a máquina.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+            <div class="challenge" data-day="7">
+              <strong>Dia 7 · Reuso inteligente</strong>
+              <span>Reaproveite água limpa na limpeza dos ambientes, quando possível.</span>
+              <button class="challenge-button" type="button"></button>
+            </div>
+
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">↑</button>
+
+  <footer class="site-footer" id="sobre">
+    <div class="footer-grid">
+      <section class="footer-column" aria-labelledby="footer-purpose">
+        <h2 id="footer-purpose">Identidade e Propósito</h2>
+        <p>Água &amp; vida. Preservar é um compromisso de todos.</p>
+        <p>Somos uma iniciativa dedicada a compartilhar informações acessíveis sobre o uso consciente, o ciclo e a preservação dos recursos hídricos. Nosso objetivo é educar e inspirar pequenas atitudes diárias que garantem água limpa para as futuras gerações.</p>
+      </section>
+
+      <nav class="footer-column" aria-labelledby="footer-navigation">
+        <h2 id="footer-navigation">Navegação Rápida e Recursos</h2>
+        <ul>
+          <li><a href="#app-title">Hidratação</a></li>
+          <li><a href="#water-overview-title">A importância da água</a></li>
+          <li><a href="#beneficios">Benefícios da hidratação</a></li>
+          <li><a href="#health-section">Saúde e hidratação</a></li>
+          <li><a href="#regional-water">Água na sua região</a></li>
+          <li><a href="#footprint-calculator">Calculadora de Pegada Hídrica</a></li>
+          <li><a href="#water-data">Dados sobre a água</a></li>
+        </ul>
+      </nav>
+
+      <section class="footer-column" aria-labelledby="footer-sources">
+        <h2 id="footer-sources">Dados e Fontes Oficiais</h2>
+        <p>Consulte informações de instituições oficiais:</p>
+        <ul>
+          <li><a href="https://www.gov.br/ana/pt-br" target="_blank" rel="noopener noreferrer">Agência Nacional de Águas e Saneamento Básico (ANA)</a></li>
+          <li><a href="https://www.who.int/news-room/fact-sheets/detail/drinking-water" target="_blank" rel="noopener noreferrer">Organização Mundial da Saúde (OMS) — água potável</a></li>
+        </ul>
+        <p>Para dúvidas sobre informações, consulte as fontes oficiais acima.</p>
+      </section>
+
+      <section class="footer-column" aria-labelledby="footer-engagement">
+        <h2 id="footer-engagement">Engajamento e Contato</h2>
+        <p>Participe dos desafios semanais e acompanhe seu progresso de hidratação.</p>
+        <ul>
+          <li><a href="#desafios">Participar dos desafios</a></li>
+          <li><a href="#aplicativo">Acompanhar meu progresso</a></li>
+        </ul>
+      
+      </section>
     </div>
+  </footer>
 
-  </div>
   <script>
-
     let metaAgua = 0;
     let aguaTomada = 0;
-    let copos = 0;
 
-    function navigateTo(id){
-      const el = (id === 'top') ? document.querySelector('.topo-imagem') : document.getElementById(id);
-      if(el) el.scrollIntoView({behavior:'smooth', block: 'start'});
-    }
+    const idadeInput = document.getElementById("idade");
+    const pesoInput = document.getElementById("peso");
+    const unidadeSelect = document.getElementById("unidade");
+    const resultado = document.getElementById("resultado");
+    const barra = document.getElementById("progresso");
+    const progressTrack = document.getElementById("progressTrack");
+    const agua = document.getElementById("agua");
+    const porcentagem = document.getElementById("porcentagem");
+    const motivacao = document.getElementById("motivacao");
+    const statAgua = document.getElementById("statAgua");
+    const statMeta = document.getElementById("statMeta");
+    const statCopos = document.getElementById("statCopos");
+    const shareButton = document.getElementById("share-water-goal");
+    const shareStatus = document.getElementById("share-status");
 
-    function toggleMeta(){
-      const metaSection = document.getElementById('meta');
-      const button = document.querySelector('#importancia button');
-      const hidden = window.getComputedStyle(metaSection).display === 'none';
-      if(hidden){
-        metaSection.style.display = 'block';
-        button.textContent = 'Ocultar cálculo';
-        metaSection.scrollIntoView({behavior:'smooth', block:'start'});
-      } else {
-        metaSection.style.display = 'none';
-        button.textContent = 'Cálculo';
+    const challengeCards = document.querySelectorAll(".challenge");
+    let completedChallenges = [];
+
+    const quizQuestions = [
+      {
+        question: "A água cobre aproximadamente quanto da superfície da Terra?",
+        options: ["Cerca de 30%", "Cerca de 70%", "Cerca de 90%"],
+        answer: 1,
+        explanation: "Segundo o conteúdo da página, a água cobre cerca de 70% da superfície da Terra."
+      },
+      {
+        question: "Quanto da água da Terra é doce?",
+        options: ["Cerca de 2,5%", "Cerca de 25%", "Cerca de 50%"],
+        answer: 0,
+        explanation: "A maior parte da água é salgada; apenas cerca de 2,5% é doce."
+      },
+      {
+        question: "Qual sinal pode indicar desidratação?",
+        options: ["Urina muito escura e pouca frequência", "Urina sempre transparente", "Aumento constante da energia"],
+        answer: 0,
+        explanation: "Urina muito escura e pouca frequência estão entre os sinais de desidratação mencionados na página."
+      },
+      {
+        question: "O que a pegada hídrica de um produto considera?",
+        options: ["Só a água usada em casa", "A água usada direta e indiretamente na produção", "Apenas a água dentro do produto"],
+        answer: 1,
+        explanation: "Ela considera o volume de água doce usado direta e indiretamente ao longo de toda a cadeia produtiva."
+      },
+      {
+        question: "Segundo a página, quanto de água pode gastar um banho de 15 minutos com o registro aberto?",
+        options: ["Cerca de 135 litros", "Cerca de 15 litros", "Cerca de 40 litros"],
+        answer: 0,
+        explanation: "Um banho longo de 15 minutos com o registro aberto pode gastar cerca de 135 litros."
+      },
+      {
+        question: "Em qual estado ficam o Rio Araguari e seus afluentes, segundo o CBH Araguari?",
+        options: ["Minas Gerais", "Goiás", "São Paulo"],
+        answer: 0,
+        explanation: "O Comitê da Bacia Hidrográfica do Rio Araguari informa que o rio principal e seus afluentes estão em Minas Gerais."
+      },
+      {
+        question: "Em que ano foi criado o Comitê da Bacia Hidrográfica do Rio Araguari?",
+        options: ["1988", "1998", "2008"],
+        answer: 1,
+        explanation: "O CBH Araguari foi criado em 22 de setembro de 1998."
       }
-    }
+    ];
+    const quizProgress = document.getElementById("quiz-progress");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+    const quizNext = document.getElementById("quiz-next");
+    const quizShare = document.getElementById("quiz-share");
+    const quizShareStatus = document.getElementById("quiz-share-status");
+    let quizIndex = 0;
+    let quizScore = 0;
 
-    function sendEmail(event){
-      event.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const messageEl = document.getElementById('emailMessage');
-      
-      if(!email){
-        messageEl.textContent = '❌ Por favor, digite um e-mail válido.';
-        messageEl.style.color = '#dc3545';
-        return false;
-      }
-      
-      localStorage.setItem('reminderEmail', email);
-      messageEl.textContent = 'Enviando e-mail...';
-      messageEl.style.color = '#0066cc';
-      
-      const templateParams ={
-    to_email: email,
-    user_email: email,
-    subject: "Confirmação de Cadastro - Lembrete de Água",
-    message: `Olá!
+    function renderQuizQuestion() {
+      const currentQuestion = quizQuestions[quizIndex];
+      quizProgress.textContent = "Pergunta " + (quizIndex + 1) + " de " + quizQuestions.length;
+      quizQuestion.textContent = currentQuestion.question;
+      quizOptions.replaceChildren();
+      quizFeedback.textContent = "";
+      quizNext.hidden = true;
+      quizShare.hidden = true;
+      quizShareStatus.textContent = "";
+      delete quizNext.dataset.restart;
 
-Você se cadastrou com sucesso para receber notificações de água!
+      currentQuestion.options.forEach((optionText, optionIndex) => {
+        const option = document.createElement("button");
+        option.className = "quiz-option";
+        option.type = "button";
+        option.textContent = optionText;
+        option.addEventListener("click", () => {
+          const isCorrect = optionIndex === currentQuestion.answer;
+          if (isCorrect) {
+            quizScore += 1;
+          }
 
-Você receberá lembretes a cada 2 horas entre 8h e 20h.
+          quizOptions.querySelectorAll(".quiz-option").forEach((button, index) => {
+            button.disabled = true;
+            if (index === currentQuestion.answer) {
+              button.classList.add("is-correct");
+            } else if (index === optionIndex) {
+              button.classList.add("is-incorrect");
+            }
+          });
 
-Mantenha-se hidratado!
+          quizFeedback.textContent = (isCorrect ? "Correto! " : "Não foi dessa vez. ") + currentQuestion.explanation;
+          quizNext.hidden = true;
 
-Atenciosamente,
-Equipe Lembrete de Água`
-};
-      
-      emailjs.send('service_d95tfur', 'template_7h8b2jk', templateParams)
-        .then((response) => {
-          console.log('Email enviado com sucesso!', response);
-          messageEl.textContent = `✅ Cadastro realizado com sucesso! Verifique seu e-mail.`;
-          messageEl.style.color = '#28a745';
-          document.getElementById('emailForm').reset();
-          startReminderNotifications(email);
-        })
-        .catch((error) => {
-          console.error('Erro ao enviar email:', error);
-          messageEl.textContent = `⚠️ Cadastro salvo! Lembretes ativos no navegador.`;
-          messageEl.style.color = '#ff9800';
-          document.getElementById('emailForm').reset();
-          startReminderNotifications(email);
+          window.setTimeout(() => {
+            if (quizIndex === quizQuestions.length - 1) {
+              showQuizResult();
+            } else {
+              quizIndex += 1;
+              renderQuizQuestion();
+            }
+          }, 2500);
         });
-      
-      return false;
+        quizOptions.appendChild(option);
+      });
     }
 
-    function startReminderNotifications(email){
-      if('Notification' in window && Notification.permission !== 'granted'){
-        Notification.requestPermission();
-      }
-      
-      const scheduleReminders = setInterval(() => {
-        const hour = new Date().getHours();
-        if(hour >= 8 && hour < 20){
-          showNotification(`💧 Hora de beber água! (${new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})})`);
+    renderQuizQuestion();
+
+    try {
+      completedChallenges = JSON.parse(localStorage.getItem("completedChallenges")) || [];
+    } catch (error) {
+      completedChallenges = [];
+    }
+
+    function updateChallenge(card, completed) {
+      const button = card.querySelector(".challenge-button");
+      card.classList.toggle("completed", completed);
+      button.textContent = completed ? "Concluído ✓" : "Completar desafio";
+      button.setAttribute("aria-pressed", completed ? "true" : "false");
+    }
+
+    challengeCards.forEach((card) => {
+      const day = card.dataset.day;
+      updateChallenge(card, completedChallenges.includes(day));
+
+      card.querySelector(".challenge-button").addEventListener("click", () => {
+        const isCompleted = card.classList.contains("completed");
+        const completed = !isCompleted;
+
+        if (completed) {
+          if (!completedChallenges.includes(day)) {
+            completedChallenges.push(day);
+          }
+        } else {
+          completedChallenges = completedChallenges.filter((item) => item !== day);
         }
-      }, 7200000);
-      
-      localStorage.setItem('reminderInterval', scheduleReminders);
-    }
 
-    function showNotification(message){
-      if(!('Notification' in window)){
-        return;
-      }
-      if(Notification.permission === 'granted'){
-        new Notification('💧 Lembrete de Água', {
-          body: message,
-        
-        });
-      }
-    }
+        localStorage.setItem("completedChallenges", JSON.stringify(completedChallenges));
+        updateChallenge(card, completed);
+      });
+    });
 
-    // CALCULAR META
+    document.getElementById("calcular").addEventListener("click", () => {
+      const idade = Number(idadeInput.value);
+      let peso = parseFloat(pesoInput.value);
 
-    function calcularAgua(){
-
-      let peso =
-        parseFloat(document.getElementById("peso").value);
-
-      const unidade =
-        document.getElementById("unidade").value;
-
-      if(isNaN(peso)){
-
-        alert("Digite seu peso!");
+      if (!Number.isInteger(idade) || idade < 1 || idade > 120) {
+        alert("Digite uma idade válida entre 1 e 120 anos.");
+        idadeInput.focus();
         return;
       }
 
-      // CONVERTER LIBRAS PARA KG
-
-      if(unidade === "lb"){
-
-        peso = peso * 0.453592;
+      if (!peso || peso <= 0) {
+        alert("Digite um peso válido.");
+        pesoInput.focus();
+        return;
       }
 
-      metaAgua = Math.floor(peso * 35);
+      if (unidadeSelect.value === "lb") {
+        peso *= 0.453592;
+      }
 
-      document.getElementById("resultado").innerHTML =
-        `Meta diária: ${metaAgua} ml`;
+      const mlPorQuilo = idade <= 17 ? 40 : idade <= 55 ? 35 : idade <= 65 ? 30 : 25;
+      metaAgua = Math.floor(peso * mlPorQuilo);
+      const atividade = document.getElementById("atividade").value;
+      if (atividade === "moderada") {
+        metaAgua += 500;
+      } else if (atividade === "intensa") {
+        metaAgua += 900;
+      }
+      aguaTomada = 0;
+      resultado.textContent = "Meta diária: " + metaAgua + " ml";
+      agua.textContent = "0 ml";
+      porcentagem.textContent = "0%";
+      barra.style.width = "0%";
+      progressTrack.setAttribute("aria-valuenow", "0");
+      motivacao.textContent = "Comece seu progresso agora.";
+      statAgua.textContent = "0 ml";
+      statMeta.textContent = metaAgua + " ml";
+      statCopos.textContent = "0 copos";
+      shareButton.disabled = false;
+      shareStatus.textContent = "Sua estimativa está pronta para compartilhar.";
+    });
 
+    async function shareContent(data, statusElement) {
+      if (navigator.share) {
+        try {
+          await navigator.share(data);
+          statusElement.textContent = "Conteúdo compartilhado com sucesso.";
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            statusElement.textContent = "Não foi possível compartilhar agora.";
+          }
+        }
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(data.text + " " + (data.url || ""));
+        statusElement.textContent = "Resultado copiado para você compartilhar nas redes sociais.";
+      } catch (error) {
+        statusElement.textContent = "Seu navegador não permitiu compartilhar. Copie o texto da página.";
+      }
     }
 
-    // ADICIONAR ÁGUA
+    shareButton.addEventListener("click", () => {
+      const message = "Minha meta diária estimada de hidratação é " + metaAgua +
+        " ml. Já registrei " + aguaTomada + " ml hoje.";
+      shareContent({
+        title: "Água & Vida",
+        text: message,
+        url: window.location.href
+      }, shareStatus);
+    });
 
-    function beberAgua(){
+    function showQuizResult() {
+      quizProgress.textContent = "Quiz concluído!";
+      quizQuestion.textContent = "Você acertou " + quizScore + " de " + quizQuestions.length + " perguntas.";
+      quizOptions.replaceChildren();
+      quizFeedback.textContent = quizScore === quizQuestions.length
+        ? "Excelente! Você conhece bem os cuidados com a água."
+        : "Continue explorando a página e tente novamente.";
+      quizNext.textContent = "Refazer quiz";
+      quizNext.hidden = false;
+      quizNext.dataset.restart = "true";
+      quizShare.hidden = false;
+    }
 
-      if(metaAgua === 0){
+    quizNext.addEventListener("click", () => {
+      if (quizNext.dataset.restart === "true") {
+        quizIndex = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+        return;
+      }
 
-        alert("Calcule sua meta primeiro!");
+      if (quizIndex === quizQuestions.length - 1) {
+        showQuizResult();
+        return;
+      }
+
+      quizIndex += 1;
+      renderQuizQuestion();
+    });
+
+    quizShare.addEventListener("click", () => {
+      const message = "Acabei de fazer o Mini-quiz da Água & Vida e acertei " +
+        quizScore + " de " + quizQuestions.length + " perguntas.";
+      shareContent({
+        title: "Meu resultado no Mini-quiz",
+        text: message,
+        url: window.location.href
+      }, quizShareStatus);
+    });
+
+    document.getElementById("beber").addEventListener("click", () => {
+      if (metaAgua === 0) {
+        alert("Calcule sua meta primeiro.");
+        pesoInput.focus();
         return;
       }
 
       aguaTomada += 200;
-      copos++;
-
-      document.getElementById("copos").innerText =
-        copos;
-
-      document.getElementById("agua").innerText =
-        aguaTomada;
-
-      let porcentagem =
-        (aguaTomada / metaAgua) * 100;
-
-      if(porcentagem > 100){
-
-        porcentagem = 100;
+      if (aguaTomada > metaAgua) {
+        aguaTomada = metaAgua;
       }
 
-      document.getElementById("progresso").style.width =
-        porcentagem + "%";
+      const progresso = Math.min((aguaTomada / metaAgua) * 100, 100);
+      barra.style.width = progresso + "%";
+      progressTrack.setAttribute("aria-valuenow", Math.floor(progresso));
+      agua.textContent = aguaTomada + " ml";
+      porcentagem.textContent = Math.floor(progresso) + "%";
+      statAgua.textContent = aguaTomada + " ml";
+      statCopos.textContent = (aguaTomada / 200) + " copos";
 
-      document.getElementById("progresso").innerText =
-        Math.floor(porcentagem) + "%";
-
-      // MOTIVAÇÃO
-
-      if(porcentagem >= 100){
-
-        document.getElementById("motivacao").innerHTML =
-          "🎉 Parabéns! Você atingiu sua meta diária!";
-
+      if (progresso >= 100) {
+        motivacao.textContent = "Parabéns! Você atingiu sua meta diária.";
+      } else if (progresso >= 50) {
+        motivacao.textContent = "Você já está na metade da meta.";
+      } else {
+        motivacao.textContent = "Continue bebendo água!";
       }
+    });
 
-      else if(porcentagem >= 50){
+    document.getElementById("calcularPegada").addEventListener("click", () => {
+      const banho = Number(document.getElementById("banhoMinutos").value);
+      const lavagens = Number(document.getElementById("lavagens").value);
+      const carne = Number(document.getElementById("carne").value);
 
-        document.getElementById("motivacao").innerHTML =
-          "🔥 Você já está na metade da meta!";
+      const banhoLitros = banho * 9;
+      const roupaLitros = Math.round((lavagens / 7) * 50);
+      const indireta = carne === 0 ? 250 : carne === 1 ? 2200 : 4200;
+      const consumo = banhoLitros + roupaLitros + indireta + 150;
 
-      }
+      const resultadoPegada = document.getElementById("resultadoPegada");
+      resultadoPegada.textContent =
+        "Estimativa aproximada: " + consumo.toLocaleString("pt-BR") +
+        " litros/dia, incluindo consumo direto e indireto.";
+    });
 
-      else{
+    const backToTop = document.getElementById("back-to-top");
+    const footer = document.getElementById("sobre");
 
-        document.getElementById("motivacao").innerHTML =
-          "💪 Continue bebendo água!";
-      }
-
+    function setBackToTopVisible(visible) {
+      backToTop.classList.toggle("is-visible", visible);
+      backToTop.setAttribute("aria-hidden", visible ? "false" : "true");
+      backToTop.tabIndex = visible ? 0 : -1;
     }
 
-    // NOTIFICAÇÕES
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-    if(Notification.permission !== "granted"){
-
-      Notification.requestPermission();
+    if ("IntersectionObserver" in window) {
+      const footerObserver = new IntersectionObserver((entries) => {
+        setBackToTopVisible(entries[0].isIntersecting);
+      });
+      footerObserver.observe(footer);
+    } else {
+      window.addEventListener("scroll", () => {
+        const footerBounds = footer.getBoundingClientRect();
+        setBackToTopVisible(footerBounds.top < window.innerHeight && footerBounds.bottom > 0);
+      }, { passive: true });
     }
-
-    setInterval(() => {
-
-      if(Notification.permission === "granted"){
-
-        new Notification(
-          "💧 Hora de beber água!"
-        );
-      } 
-
-
-    }, 3600000);
 
   </script>
-
-       
 </body>
-
 </html>
